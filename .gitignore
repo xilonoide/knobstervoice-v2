@@ -1,0 +1,31 @@
+# Build outputs
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userprefs
+
+# Visual Studio
+.vs/
+
+# Logs
+*.log
+
+# Rider/ReSharper
+_ReSharper*/
+*.DotSettings.user
+
+# NuGet
+packages/
+*.nupkg
+
+# Test results
+TestResults/
+
+# OS files
+Thumbs.db
+Desktop.ini
+/publish
+/.github

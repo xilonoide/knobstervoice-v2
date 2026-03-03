@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.0.100.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KnobsterVoice.V2", "src\KnobsterVoice.V2\KnobsterVoice.V2.csproj", "{8C823D7D-7A5D-4C3D-B4BF-D081A5F53B95}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8C823D7D-7A5D-4C3D-B4BF-D081A5F53B95}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8C823D7D-7A5D-4C3D-B4BF-D081A5F53B95}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8C823D7D-7A5D-4C3D-B4BF-D081A5F53B95}.Release|Any CPU.ActiveCfg = Release|x64
+		{8C823D7D-7A5D-4C3D-B4BF-D081A5F53B95}.Release|Any CPU.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C564928D-4B8E-4597-8341-C8FCB8D4B0A1}
+	EndGlobalSection
+EndGlobal

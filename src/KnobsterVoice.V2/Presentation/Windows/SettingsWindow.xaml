@@ -1,0 +1,91 @@
+<Window x:Class="KnobsterVoice.V2.Presentation.Windows.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings"
+        Width="400"
+        Height="360"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <CheckBox Grid.Row="0"
+                  Name="ShowLogOnStartupCheckBox"
+                  Content="Show log on startup"
+                  Margin="0,0,0,16"
+                  VerticalAlignment="Center" />
+
+        <CheckBox Grid.Row="1"
+                  Name="ConnectOnStartupCheckBox"
+                  Content="Connect on startup"
+                  Margin="0,0,0,16"
+                  VerticalAlignment="Center" />
+
+        <Grid Grid.Row="2" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="100" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="Search timeout (seconds):"
+                       VerticalAlignment="Center"
+                       Margin="0,0,16,0" />
+
+            <TextBox Grid.Column="1"
+                     Name="SearchTimeoutTextBox"
+                     Text="10"
+                     TextAlignment="Right" />
+        </Grid>
+
+        <Grid Grid.Row="3" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="100" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="Clipboard read interval (ms):"
+                       VerticalAlignment="Center"
+                       Margin="0,0,16,0" />
+
+            <TextBox Grid.Column="1"
+                     Name="ClipboardReadIntervalTextBox"
+                     Text="25"
+                     TextAlignment="Right" />
+        </Grid>
+
+        <Grid Grid.Row="4" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="100" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="Polling no-event delay (ms):"
+                       VerticalAlignment="Center"
+                       Margin="0,0,16,0" />
+
+            <TextBox Grid.Column="1"
+                     Name="PollingNoEventDelayTextBox"
+                     Text="5"
+                     TextAlignment="Right" />
+        </Grid>
+
+        <StackPanel Grid.Row="6"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+            <Button Width="90"
+                    Content="Save"
+                    Click="SaveButton_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

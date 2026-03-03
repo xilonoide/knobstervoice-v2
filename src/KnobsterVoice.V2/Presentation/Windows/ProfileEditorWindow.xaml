@@ -1,0 +1,274 @@
+<Window x:Class="KnobsterVoice.V2.Presentation.Windows.ProfileEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Knobster Voice Encoder"
+        Width="1700"
+        Height="1000"
+        MinWidth="1700"
+        MinHeight="1000"
+        WindowStartupLocation="CenterScreen"
+        Closing="Window_Closing">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_File...">
+                <MenuItem Header="_New Profile" Click="NewProfileMenu_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Open Profile" Click="OpenProfileMenu_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8E5;" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Save" Click="SaveMenu_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74E;" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="Save _As" Click="SaveAsMenu_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE792;" />
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="E_xit" Click="ExitMenu_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8BB;" />
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+        </Menu>
+
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="250" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="525" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Row="0" Grid.ColumnSpan="4" Orientation="Horizontal" Margin="0,0,0,8" HorizontalAlignment="Right">
+                <TextBlock Text="Profile name:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <TextBox x:Name="txtName" Width="340" TextChanged="Edited" />
+            </StackPanel>
+
+            <GroupBox Grid.Row="1" Grid.Column="0" Header="Push / Release" Margin="0,0,8,8">
+                <StackPanel Margin="8">
+                    <Border Width="340" Height="340" HorizontalAlignment="Center" Margin="0,0,0,8" Background="#FFF2F2F2" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="8">
+                        <Image Source="pack://application:,,,/Assets/knobster-push.png" Stretch="Uniform" SnapsToDevicePixels="True" RenderOptions.BitmapScalingMode="HighQuality" />
+                    </Border>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Push button" VerticalAlignment="Center" FontWeight="SemiBold" />
+                        <Button Grid.Column="1" Content="Scan" Click="PushScan_Click" />
+                    </Grid>
+                    <WrapPanel Margin="0,0,0,4">
+                        <CheckBox x:Name="PushModificatorControlLeft" Content="LCtrl" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="PushModificatorAltLeft" Content="LAlt" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="PushModificatorShiftLeft" Content="LShift" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="PushModificatorControlRight" Content="RCtrl" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="PushModificatorAltRight" Content="RAlt" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="PushModificatorShiftRight" Content="RShift" Click="EditedCommand" />
+                    </WrapPanel>
+                    <ComboBox x:Name="PushKey" MinWidth="210" SelectionChanged="EditedCommand" />
+
+                    <Separator Margin="0,10,0,10" />
+
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Release button" VerticalAlignment="Center" FontWeight="SemiBold" />
+                        <Button Grid.Column="1" Content="Scan" Click="ReleaseScan_Click" />
+                    </Grid>
+                    <WrapPanel Margin="0,0,0,4">
+                        <CheckBox x:Name="ReleaseModificatorControlLeft" Content="LCtrl" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="ReleaseModificatorAltLeft" Content="LAlt" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="ReleaseModificatorShiftLeft" Content="LShift" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="ReleaseModificatorControlRight" Content="RCtrl" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="ReleaseModificatorAltRight" Content="RAlt" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="ReleaseModificatorShiftRight" Content="RShift" Click="EditedCommand" />
+                    </WrapPanel>
+                    <ComboBox x:Name="ReleaseKey" MinWidth="210" SelectionChanged="EditedCommand" />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Grid.Row="1" Grid.Column="1" Header="Inner Dial" Margin="0,0,8,8">
+                <StackPanel Margin="8">
+                    <Border Width="340" Height="340" HorizontalAlignment="Center" Margin="0,0,0,8" Background="#FFF2F2F2" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="8">
+                        <Image Source="pack://application:,,,/Assets/knobster-inner.png" Stretch="Uniform" SnapsToDevicePixels="True" RenderOptions.BitmapScalingMode="HighQuality" />
+                    </Border>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Counter-clockwise" VerticalAlignment="Center" FontWeight="SemiBold" />
+                        <Button Grid.Column="1" Content="Scan" Click="InnerCcwScan_Click" />
+                    </Grid>
+                    <WrapPanel Margin="0,0,0,4">
+                        <CheckBox x:Name="InnerCCWModificatorControlLeft" Content="LCtrl" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="InnerCCWModificatorAltLeft" Content="LAlt" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="InnerCCWModificatorShiftLeft" Content="LShift" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="InnerCCWModificatorControlRight" Content="RCtrl" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="InnerCCWModificatorAltRight" Content="RAlt" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="InnerCCWModificatorShiftRight" Content="RShift" Click="EditedCommand" />
+                    </WrapPanel>
+                    <ComboBox x:Name="InnerCCWKey" MinWidth="210" SelectionChanged="EditedCommand" />
+
+                    <Separator Margin="0,10,0,10" />
+
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Clockwise" VerticalAlignment="Center" FontWeight="SemiBold" />
+                        <Button Grid.Column="1" Content="Scan" Click="InnerCwScan_Click" />
+                    </Grid>
+                    <WrapPanel Margin="0,0,0,4">
+                        <CheckBox x:Name="InnerCWModificatorControlLeft" Content="LCtrl" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="InnerCWModificatorAltLeft" Content="LAlt" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="InnerCWModificatorShiftLeft" Content="LShift" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="InnerCWModificatorControlRight" Content="RCtrl" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="InnerCWModificatorAltRight" Content="RAlt" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="InnerCWModificatorShiftRight" Content="RShift" Click="EditedCommand" />
+                    </WrapPanel>
+                    <ComboBox x:Name="InnerCWKey" MinWidth="210" SelectionChanged="EditedCommand" />
+
+                    <TextBlock Text="Inner speed" Margin="0,10,0,0" />
+                    <Slider x:Name="InnerSpeed" Minimum="1" Maximum="9" Value="1" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="EditedCommand" />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Grid.Row="1" Grid.Column="2" Header="Outer Dial" Margin="0,0,8,8">
+                <StackPanel Margin="8">
+                    <Border Width="340" Height="340" HorizontalAlignment="Center" Margin="0,0,0,8" Background="#FFF2F2F2" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="8">
+                        <Image Source="pack://application:,,,/Assets/knobster-outer.png" Stretch="Uniform" SnapsToDevicePixels="True" RenderOptions.BitmapScalingMode="HighQuality" />
+                    </Border>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Counter-clockwise" VerticalAlignment="Center" FontWeight="SemiBold" />
+                        <Button Grid.Column="1" Content="Scan" Click="OuterCcwScan_Click" />
+                    </Grid>
+                    <WrapPanel Margin="0,0,0,4">
+                        <CheckBox x:Name="OuterCCWModificatorControlLeft" Content="LCtrl" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="OuterCCWModificatorAltLeft" Content="LAlt" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="OuterCCWModificatorShiftLeft" Content="LShift" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="OuterCCWModificatorControlRight" Content="RCtrl" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="OuterCCWModificatorAltRight" Content="RAlt" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="OuterCCWModificatorShiftRight" Content="RShift" Click="EditedCommand" />
+                    </WrapPanel>
+                    <ComboBox x:Name="OuterCCWKey" MinWidth="210" SelectionChanged="EditedCommand" />
+
+                    <Separator Margin="0,10,0,10" />
+
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Clockwise" VerticalAlignment="Center" FontWeight="SemiBold" />
+                        <Button Grid.Column="1" Content="Scan" Click="OuterCwScan_Click" />
+                    </Grid>
+                    <WrapPanel Margin="0,0,0,4">
+                        <CheckBox x:Name="OuterCWModificatorControlLeft" Content="LCtrl" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="OuterCWModificatorAltLeft" Content="LAlt" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="OuterCWModificatorShiftLeft" Content="LShift" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="OuterCWModificatorControlRight" Content="RCtrl" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="OuterCWModificatorAltRight" Content="RAlt" Margin="0,0,8,0" Click="EditedCommand" />
+                        <CheckBox x:Name="OuterCWModificatorShiftRight" Content="RShift" Click="EditedCommand" />
+                    </WrapPanel>
+                    <ComboBox x:Name="OuterCWKey" MinWidth="210" SelectionChanged="EditedCommand" />
+
+                    <TextBlock Text="Outer speed" Margin="0,10,0,0" />
+                    <Slider x:Name="OuterSpeed" Minimum="1" Maximum="9" Value="1" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="EditedCommand" />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Grid.RowSpan="3" Grid.Column="3" Header="Commands" Margin="0,35,0,0">
+                <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                        <Button Content="New command" Width="120" Click="NewCommand_Click" Margin="0,0,6,0" />
+                        <Button x:Name="btnUpdateCommand" Content="Save command" Width="120" Click="SaveOrUpdateCommand_Click" Margin="0,0,6,0" />
+                        <Button Content="Remove" Width="120" Click="RemoveCommand_Click" Margin="0,0,6,0" />
+                        <Button Content="Remove all" Width="120" Click="RemoveAllCommands_Click" />
+                    </StackPanel>
+                    <ListBox x:Name="CommandsList" DisplayMemberPath="DisplayName" SelectionChanged="CommandsList_SelectionChanged" />
+                </DockPanel>
+            </GroupBox>
+
+            <GroupBox Grid.Row="2" Grid.ColumnSpan="3" Header="Selected Command" Margin="0,0,8,0">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="110" />
+                        <ColumnDefinition Width="260" />
+                        <ColumnDefinition Width="90" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Category" VerticalAlignment="Center" Margin="0,0,8,6" />
+                    <ComboBox Grid.Row="0" Grid.Column="1" x:Name="txtCategory" Style="{StaticResource SelectedCommandComboStyle}" IsEditable="True" IsTextSearchEnabled="False" PreviewMouseLeftButtonDown="OpenEditableComboOnClick" Margin="0,0,8,6" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Prefix" VerticalAlignment="Center" Margin="0,0,8,6" />
+                    <ComboBox Grid.Row="1" Grid.Column="1" x:Name="txtPrefix" Style="{StaticResource SelectedCommandComboStyle}" IsEditable="True" IsTextSearchEnabled="False" PreviewMouseLeftButtonDown="OpenEditableComboOnClick" Margin="0,0,8,6" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="When I say" VerticalAlignment="Center" Margin="0,0,8,6" />
+                    <TextBox Grid.Row="2" Grid.Column="1" x:Name="txtSay" TextChanged="EditedCommand" Margin="0,0,8,6" />
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Then say" VerticalAlignment="Center" Margin="0,0,8,6" />
+                    <TextBox Grid.Row="3" Grid.Column="1" x:Name="txtThenSay" TextChanged="EditedCommand" Margin="0,0,8,6" />
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Volume" VerticalAlignment="Center" Margin="0,0,8,6" />
+                    <Slider Grid.Row="4" Grid.Column="1" x:Name="trackVolume" Minimum="0" Maximum="100" Value="100" TickFrequency="5" ValueChanged="EditedCommand" Margin="0,0,8,6" />
+
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Pitch" VerticalAlignment="Center" Margin="0,0,8,6" />
+                    <Slider Grid.Row="5" Grid.Column="1" x:Name="trackPitch" Minimum="-10" Maximum="10" Value="0" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="EditedCommand" Margin="0,0,8,6" />
+
+                    <TextBlock Grid.Row="0" Grid.Column="2" Text="Encode" VerticalAlignment="Center" Margin="0,0,8,6" />
+                    <StackPanel Grid.Row="0" Grid.Column="3" Orientation="Horizontal" Margin="0,0,8,6">
+                        <TextBox x:Name="txtEncode" Width="450" Margin="0,0,8,0" IsReadOnly="True" />
+                    </StackPanel>
+
+                    <TextBlock Grid.Row="1" Grid.Column="2" Text="Decode" VerticalAlignment="Center" />
+                    <Grid Grid.Row="1" Grid.Column="3" HorizontalAlignment="Left">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBox Grid.Row="0" x:Name="txtDecode" Width="450" Margin="0,0,8,6" TextChanged="DecodeTextChanged" />
+                        <StackPanel Grid.Row="1" Orientation="Horizontal">
+                            <Button Content="Decode" Width="80" Click="DecodeButton_Click" Margin="0,0,6,0" />
+                            <Button Content="Copy" Width="80" Click="CopyButton_Click" Margin="0,0,6,0" />
+                            <Button Content="Paste" Width="80" Click="PasteButton_Click" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </GroupBox>
+        </Grid>
+    </DockPanel>
+</Window>
+
+
+
